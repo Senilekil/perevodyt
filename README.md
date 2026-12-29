@@ -14,7 +14,9 @@ Perevodyt создаёт русскую закадровую озвучку дл
 
 Расширение Chrome работает вместе с локальной службой Windows. Whisper large-v3 распознаёт речь, Qwen3 8B в Ollama переводит текст, Silero синтезирует голос. Все три этапа выполняются на вашем компьютере. Интернет нужен для загрузки программы, моделей и видео. Интерфейс и озвучка пока только на русском языке.
 
-> **Прототип.** В открытом репозитории пока опубликована только документация. Для запуска нужна полная копия проекта с файлами `.cmd` и папкой `extension`. Подробная инструкция для полной копии находится в `GUIDE.ru.md`.
+> **Прототип 0.1.0.** В репозитории есть исходный код, расширение Chrome и скрипты для Windows. `Install.cmd` загружает модели отдельно. Для скачивания звука с YouTube может потребоваться вход.
+
+Скачайте [ZIP с исходным кодом](https://github.com/Senilekil/perevodyt/archive/refs/heads/main.zip) и распакуйте архив целиком в постоянную папку, доступную для записи. Откройте папку, в которой находятся `Install.cmd` и `extension`. [Подробное руководство для Windows](GUIDE.ru.md).
 
 ### Установка и запуск
 
@@ -30,6 +32,10 @@ Perevodyt создаёт русскую закадровую озвучку дл
 
 **Если YouTube требует входа.** Загрузчик yt-dlp в Perevodyt не использует файлы cookie из Chrome. Если видео воспроизводится в браузере, но звук не загружается, можно использовать разрешённую локальную копию с тем же монтажом и длительностью. Например, сохраните файл WebM как `data\input\VIDEO_ID.webm`, заменив `VIDEO_ID` значением параметра `v` из адреса видео с точным соблюдением регистра. Затем повторите перевод.
 
+**Локальные данные.** Файлы в `data` могут содержать звук, расшифровки и переводы. Не публикуйте эту папку и не прикладывайте её к сообщениям об ошибках.
+
+**Лицензия.** Исходный код Perevodyt распространяется по [GNU GPL версии 3](LICENSE) (`GPL-3.0-only`). Для сторонних компонентов и моделей действуют [отдельные условия](THIRD_PARTY.md). Лицензия Silero для `v5_6_ru` ограничивает коммерческое использование.
+
 [↑ К языкам](#perevodyt)
 
 ---
@@ -42,7 +48,9 @@ Perevodyt creates a **Russian voice-over** for YouTube videos. Pause a video and
 
 The Chrome extension connects to a local Windows service. Whisper large-v3 transcribes speech, Qwen3 8B runs in Ollama to translate the text, and Silero generates the voice-over. All three steps run on your PC. You need internet access to download the software, models and videos. The interface and voice-over are currently available only in Russian.
 
-> **Prototype.** This public repository currently contains documentation only. To run Perevodyt, you need a full copy of the project with the `.cmd` files and the `extension` folder.
+> **Prototype 0.1.0.** This repository includes the source code, Chrome extension and Windows scripts. `Install.cmd` downloads the models separately. YouTube may require sign-in before it serves the audio.
+
+Download the [source ZIP](https://github.com/Senilekil/perevodyt/archive/refs/heads/main.zip) and extract the entire archive to a permanent folder you can write to. Open the folder containing `Install.cmd` and `extension`.
 
 ### Setup and first run
 
@@ -58,6 +66,10 @@ You need Windows x64, Chrome 120 or later and about 25 GB of free disk space. An
 
 **If YouTube asks you to sign in.** Perevodyt runs yt-dlp without Chrome cookies. If the video plays in your browser but the audio download fails, you can use a local copy you have permission to process. It must match the original cut and duration. For example, save a WebM file as `data\input\VIDEO_ID.webm`, replacing `VIDEO_ID` with the exact, case-sensitive value of the `v` parameter in the video URL. Then retry the translation.
 
+**Local data.** The `data` folder may contain audio, transcripts and translations. Keep it private and out of bug reports.
+
+**License.** Perevodyt source code is licensed under the [GNU GPL version 3 only](LICENSE) (`GPL-3.0-only`). Third-party software and models have [separate terms](THIRD_PARTY.md). The Silero `v5_6_ru` license restricts commercial use.
+
 [↑ Languages](#perevodyt)
 
 ---
@@ -70,7 +82,9 @@ Perevodyt genera una **voz en off en ruso** para vídeos de YouTube. Pon el víd
 
 La extensión de Chrome se conecta a un servicio local de Windows. Whisper large-v3 transcribe el audio, Qwen3 8B traduce el texto en Ollama y Silero genera la voz. Los tres pasos se ejecutan en tu equipo. Necesitas conexión a internet para descargar el programa, los modelos y los vídeos. Por ahora, la interfaz y la voz en off solo están disponibles en ruso.
 
-> **Prototipo.** Este repositorio público solo contiene documentación por el momento. Para ejecutar Perevodyt necesitas una copia completa del proyecto con los archivos `.cmd` y la carpeta `extension`.
+> **Prototipo 0.1.0.** El repositorio incluye el código fuente, la extensión de Chrome y los scripts para Windows. `Install.cmd` descarga los modelos por separado. YouTube puede pedirte que inicies sesión para descargar el audio.
+
+Descarga el [ZIP con el código fuente](https://github.com/Senilekil/perevodyt/archive/refs/heads/main.zip) y extrae todo su contenido en una carpeta permanente en la que puedas escribir. Abre la carpeta que contiene `Install.cmd` y `extension`.
 
 ### Instalación y primer uso
 
@@ -86,6 +100,10 @@ Necesitas Windows x64, Chrome 120 o posterior y unos 25 GB de espacio libre. Se 
 
 **Si YouTube te pide que inicies sesión.** Perevodyt ejecuta yt-dlp sin usar las cookies de Chrome. Si el vídeo se reproduce en el navegador pero falla la descarga del audio, puedes usar una copia local que tengas permiso para procesar. Debe tener el mismo montaje y la misma duración. Por ejemplo, guarda un archivo WebM como `data\input\VIDEO_ID.webm`. Sustituye `VIDEO_ID` por el valor del parámetro `v` de la URL del vídeo, respetando las mayúsculas y minúsculas. Vuelve a iniciar la traducción.
 
+**Datos locales.** La carpeta `data` puede contener audio, transcripciones y traducciones. Mantenla en privado y no la adjuntes a los informes de errores.
+
+**Licencia.** El código fuente de Perevodyt se distribuye bajo la [GNU GPL, solo la versión 3](LICENSE) (`GPL-3.0-only`). Los programas y modelos de terceros tienen [sus propias condiciones](THIRD_PARTY.md). La licencia de Silero `v5_6_ru` restringe el uso comercial.
+
 [↑ Idiomas](#perevodyt)
 
 ---
@@ -98,7 +116,9 @@ O Perevodyt cria uma **narração em russo** para vídeos do YouTube. Pause o v�
 
 A extensão do Chrome se conecta a um serviço local do Windows. O Whisper large-v3 transcreve a fala, o Qwen3 8B traduz o texto pelo Ollama e o Silero gera a narração. As três etapas são executadas no seu computador. A conexão com a internet é necessária para baixar o programa, os modelos e os vídeos. Por enquanto, a interface e a narração estão disponíveis apenas em russo.
 
-> **Protótipo.** No momento, este repositório público contém apenas a documentação. Para executar o Perevodyt, você precisa de uma cópia completa do projeto com os arquivos `.cmd` e a pasta `extension`.
+> **Protótipo 0.1.0.** Este repositório inclui o código-fonte, a extensão do Chrome e os scripts para Windows. O `Install.cmd` baixa os modelos separadamente. O YouTube pode exigir login para baixar o áudio.
+
+Baixe o [ZIP com o código-fonte](https://github.com/Senilekil/perevodyt/archive/refs/heads/main.zip) e extraia todo o conteúdo em uma pasta permanente com permissão de gravação. Abra a pasta que contém `Install.cmd` e `extension`.
 
 ### Instalação e primeiro uso
 
@@ -114,6 +134,10 @@ Você precisa do Windows x64, do Chrome 120 ou mais recente e de cerca de 25 GB 
 
 **Se o YouTube pedir login.** O Perevodyt executa o yt-dlp sem usar os cookies do Chrome. Se o vídeo for reproduzido no navegador, mas o download do áudio falhar, você pode usar uma cópia local que tenha autorização para processar. A edição e a duração devem ser iguais às do original. Por exemplo, salve um arquivo WebM como `data\input\VIDEO_ID.webm`. Substitua `VIDEO_ID` pelo valor do parâmetro `v` da URL do vídeo, respeitando as letras maiúsculas e minúsculas. Tente traduzir novamente.
 
+**Dados locais.** A pasta `data` pode conter áudio, transcrições e traduções. Mantenha essa pasta privada e não a anexe a relatórios de erros.
+
+**Licença.** O código-fonte do Perevodyt é distribuído sob a [GNU GPL, somente versão 3](LICENSE) (`GPL-3.0-only`). Os programas e modelos de terceiros têm [termos próprios](THIRD_PARTY.md). A licença do Silero `v5_6_ru` restringe o uso comercial.
+
 [↑ Idiomas](#perevodyt)
 
 ---
@@ -126,7 +150,9 @@ Perevodyt YouTube वीडियो के लिए **रूसी में �
 
 Chrome का यह एक्सटेंशन Windows पर चलने वाली एक स्थानीय सेवा से जुड़ता है। Whisper large-v3 बोली गई बातों को टेक्स्ट में बदलता है, Ollama में Qwen3 8B उसका अनुवाद करता है और Silero रूसी आवाज़ तैयार करता है। तीनों काम आपके कंप्यूटर पर होते हैं। सॉफ़्टवेयर, मॉडल और वीडियो डाउनलोड करने के लिए इंटरनेट चाहिए। फ़िलहाल इंटरफ़ेस और वॉइसओवर सिर्फ़ रूसी में उपलब्ध हैं।
 
-> **प्रोटोटाइप।** इस सार्वजनिक रिपॉज़िटरी में अभी सिर्फ़ दस्तावेज़ हैं। Perevodyt चलाने के लिए प्रोजेक्ट की पूरी कॉपी चाहिए, जिसमें `.cmd` फ़ाइलें और `extension` फ़ोल्डर शामिल हों।
+> **प्रोटोटाइप 0.1.0।** इस रिपॉज़िटरी में सोर्स कोड, Chrome एक्सटेंशन और Windows के लिए स्क्रिप्ट शामिल हैं। `Install.cmd` मॉडल अलग से डाउनलोड करता है। ऑडियो डाउनलोड करने के लिए YouTube साइन इन करने को कह सकता है।
+
+[सोर्स कोड की ZIP फ़ाइल](https://github.com/Senilekil/perevodyt/archive/refs/heads/main.zip) डाउनलोड करें। पूरी फ़ाइल को ऐसे स्थायी फ़ोल्डर में अनज़िप करें जहाँ आप फ़ाइलें सहेज सकें। वह फ़ोल्डर खोलें जिसमें `Install.cmd` और `extension` हैं।
 
 ### इंस्टॉल और इस्तेमाल कैसे करें
 
@@ -142,6 +168,10 @@ Chrome का यह एक्सटेंशन Windows पर चलने व
 
 **अगर YouTube साइन इन करने को कहे।** Perevodyt में yt-dlp, Chrome की कुकीज़ का इस्तेमाल नहीं करता। अगर वीडियो ब्राउज़र में चलता है लेकिन ऑडियो डाउनलोड नहीं होता, तो आप ऐसी स्थानीय कॉपी इस्तेमाल कर सकते हैं जिसे प्रोसेस करने की आपको अनुमति है। उसकी अवधि और संपादन मूल वीडियो जैसे ही होने चाहिए। उदाहरण के लिए, WebM फ़ाइल को `data\input\VIDEO_ID.webm` नाम से सहेजें। `VIDEO_ID` की जगह वीडियो के URL में दिए गए `v` पैरामीटर का मान लिखें। बड़े और छोटे अक्षर ज्यों के त्यों रखें। फिर अनुवाद दोबारा शुरू करें।
 
+**स्थानीय डेटा।** `data` फ़ोल्डर में ऑडियो, बातचीत का टेक्स्ट और अनुवाद हो सकते हैं। इसे निजी रखें और बग रिपोर्ट के साथ साझा न करें।
+
+**लाइसेंस।** Perevodyt का सोर्स कोड [GNU GPL के केवल संस्करण 3](LICENSE) (`GPL-3.0-only`) के तहत उपलब्ध है। अन्य सॉफ़्टवेयर और मॉडल की [शर्तें अलग हैं](THIRD_PARTY.md)। Silero के `v5_6_ru` लाइसेंस में व्यावसायिक उपयोग पर पाबंदी है।
+
 [↑ भाषाएँ](#perevodyt)
 
 ---
@@ -154,7 +184,9 @@ Perevodyt は、YouTube 動画に**ロシア語のナレーション**を追加�
 
 Chrome 拡張機能が Windows 上のローカルサービスに接続します。Whisper large-v3 で文字起こしを行い、Ollama 上の Qwen3 8B で翻訳し、Silero で音声を合成します。これらの処理はすべてお使いの PC 上で行われます。ソフトウェア、モデル、動画のダウンロードにはインターネット接続が必要です。現在、操作画面とナレーションの言語はロシア語のみです。
 
-> **試作版**　現在、この公開リポジトリにはドキュメントのみが含まれています。Perevodyt の実行には、`.cmd` ファイルと `extension` フォルダーを含むプロジェクト一式が必要です。
+> **試作版 0.1.0**　このリポジトリにはソースコード、Chrome 拡張機能、Windows 用スクリプトが含まれています。モデルは `Install.cmd` が別途ダウンロードします。音声の取得時に YouTube からログインを求められることがあります。
+
+[ソースコードの ZIP ファイル](https://github.com/Senilekil/perevodyt/archive/refs/heads/main.zip)をダウンロードし、書き込み可能な常用フォルダーにすべて展開します。`Install.cmd` と `extension` が入っているフォルダーを開いてください。
 
 ### インストールと使い方
 
@@ -170,6 +202,10 @@ Windows x64、Chrome 120 以降、約 25 GB の空きディスク容量が必要
 
 **YouTube でログインを求められる場合**　Perevodyt では、yt-dlp は Chrome の Cookie を使用しません。ブラウザで動画を再生できても音声のダウンロードに失敗する場合は、利用許可のあるローカルコピーを使えます。再生時間と編集内容が元の動画と一致するものを用意してください。例えば WebM ファイルなら `data\input\VIDEO_ID.webm` として保存します。`VIDEO_ID` は動画 URL の `v` パラメーターの値に置き換えます。大文字と小文字を区別して入力し、もう一度翻訳を開始してください。
 
+**ローカルデータ**　`data` フォルダーには音声、文字起こし、翻訳が保存されることがあります。公開したり、不具合報告に添付したりしないでください。
+
+**ライセンス**　Perevodyt のソースコードには [GNU GPL バージョン 3 のみ](LICENSE)（`GPL-3.0-only`）が適用されます。外部ソフトウェアとモデルには[個別の利用条件](THIRD_PARTY.md)があります。Silero の `v5_6_ru` には商用利用の制限があります。
+
 [↑ 言語一覧](#perevodyt)
 
 ---
@@ -182,7 +218,9 @@ Perevodyt 可以为 YouTube 视频生成**俄语配音**。暂停视频，在播
 
 Chrome 扩展程序连接到 Windows 本地服务，使用 Whisper large-v3 识别语音，通过 Ollama 运行 Qwen3 8B 翻译文本，再由 Silero 合成语音。这三个步骤都在你的电脑上完成。下载软件、模型和视频时需要联网。目前，界面和配音仅支持俄语。
 
-> **原型版本**　此公开仓库目前只提供文档。运行 Perevodyt 需要完整的项目文件，其中应包含 `.cmd` 脚本和 `extension` 文件夹。
+> **原型版本 0.1.0**　本仓库提供源代码、Chrome 扩展程序和 Windows 脚本。`Install.cmd` 会单独下载模型。下载音频时，YouTube 可能要求登录。
+
+下载[源代码 ZIP 压缩包](https://github.com/Senilekil/perevodyt/archive/refs/heads/main.zip)，将全部内容解压到一个有写入权限、可长期使用的文件夹中。打开包含 `Install.cmd` 和 `extension` 的文件夹。
 
 ### 安装与使用
 
@@ -197,5 +235,9 @@ Chrome 扩展程序连接到 Windows 本地服务，使用 Whisper large-v3 识�
 7. 等待当前任务完成或取消任务，然后运行 `Stop.cmd` 停止服务。
 
 **如果 YouTube 要求登录**　Perevodyt 使用 yt-dlp 下载音频时不会读取 Chrome 的 Cookie。如果浏览器可以播放视频，但音频下载失败，可以使用你有权处理的本地副本。副本的时长和剪辑内容必须与原视频一致。例如，将 WebM 文件保存为 `data\input\VIDEO_ID.webm`。请将 `VIDEO_ID` 替换为视频网址中 `v` 参数的值，注意区分大小写，然后重新启动翻译。
+
+**本地数据**　`data` 文件夹可能包含音频、转录文本和译文。请勿公开此文件夹，也不要将其附在问题报告中。
+
+**许可证**　Perevodyt 源代码采用 [GNU GPL 第 3 版](LICENSE)（仅限此版本，`GPL-3.0-only`）。第三方软件和模型适用[各自的条款](THIRD_PARTY.md)。Silero 的 `v5_6_ru` 许可证限制商业用途。
 
 [↑ 语言选择](#perevodyt)

@@ -1,0 +1,16 @@
+{
+  "manifest_version": 3,
+  "name": "Perevodyt",
+  "description": "Готовит русскую озвучку YouTube на вашем компьютере и воспроизводит её вместе с видео.",
+  "version": "0.1.0",
+  "minimum_chrome_version": "120",
+  "icons": {"128": "icon.png"},
+  "permissions": ["storage", "alarms", "notifications"],
+  "host_permissions": ["http://127.0.0.1/*"],
+  "background": {"service_worker": "worker.js"},
+  "content_scripts": [{
+    "matches": ["https://www.youtube.com/*", "https://youtube.com/*"],
+    "js": ["player.js"],
+    "run_at": "document_idle"
+  }]
+}
