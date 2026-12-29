@@ -60,7 +60,7 @@ const id = 'AAAAAAAAAAA';
 const sampleBytes = Buffer.alloc(500000);
 for (let i = 0; i < sampleBytes.length; i++) sampleBytes[i] = i % 251;
 
-async function openTab(state = 'idle') {
+async function openTab(state = 'idle', instance = {isolated: false}) {
   const tab = {
     sender: {url: 'https://www.youtube.com/watch?v=' + id, id: 'local', frameId: 0},
     ui: {}, video: new Media(), window: new DomNode(), ads: false,
@@ -69,6 +69,7 @@ async function openTab(state = 'idle') {
     track: '/v1/audio/' + 'a'.repeat(32) + '.m4a'
   };
   const fetch = async (url, options) => {
+    if (url === 'chrome-extension://local/instance.json') return Response.json(instance);
     tab.requests.push({url, ...options});
     if (tab.offline) throw new Error('offline');
     if (url.includes('/audio/')) return new Response(sampleBytes);
@@ -79,6 +80,7 @@ async function openTab(state = 'idle') {
   const runtime = tab.runtime = {
     id: 'local', onMessage: new Signal(), onConnect: new Signal(),
     getManifest: () => manifest,
+    getURL: name => 'chrome-extension://local/' + name,
     sendMessage(msg) { return new Promise(resolve => runtime.onMessage.emit(msg, {...tab.sender}, resolve)); },
     connect({name}) {
       const pair = () => ({name, sender: {...tab.sender}, onMessage: new Signal(), onDisconnect: new Signal()});
@@ -149,6 +151,24 @@ async function openTab(state = 'idle') {
   await flush();
   return tab;
 }
+
+test('Изолированное расширение запрашивает задания и звук только у второй службы', async () => {
+  const tab = await openTab('ready', {isolated: true});
+  tab.ui.action.trigger('click');
+  await flush();
+  assert(tab.requests.some(r => r.url.includes('/audio/')));
+  assert(tab.requests.every(r => r.url.startsWith('http://127.0.0.1:17850/v1/')));
+});
+
+test('Некорректная конфигурация не отправляет запросов на стандартный порт', async () => {
+  for (const settings of [{isolated: 'true'}, {}, {isolated: false, port: 80}]) {
+    const tab = await openTab('idle', settings);
+    tab.ui.action.trigger('click');
+    await flush();
+    assert.equal(tab.requests.length, 0);
+    assert.match(tab.ui.note.textContent, /instance.json/);
+  }
+});
 
 async function translated() {
   const tab = await openTab();

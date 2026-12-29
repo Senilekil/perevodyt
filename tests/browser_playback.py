@@ -17,12 +17,13 @@ from playwright.sync_api import expect, sync_playwright
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 from loadmeter import LoadMeter
+import profiles
 
 
 CHROME = ROOT / "data/setup/chrome-win64/chrome.exe"
 PROFILES = ROOT / "data/browser-playback"
 OUTPUT = ROOT / "data/bench/playback" / str(time.time_ns())
-SERVER = "http://127.0.0.1:17849/v1/"
+SERVER = f"http://127.0.0.1:{profiles.SERVER_PORT}/v1/"
 HTML = """<!doctype html><meta charset="utf-8"><title>Локальная проверка Perevodyt</title>
 <style>#movie_player{position:relative;background:black}video{width:100%;height:65vh}</style>
 <input type="file"><button id="play">Пуск</button><button id="full">На весь экран</button>
@@ -46,6 +47,8 @@ def browser(playwright):
 def intercept(context, url, video_id, probe, requests):
     def handle(route):
         req = route.request
+        if re.fullmatch(r"chrome-extension://[a-p]{32}/instance\.json", req.url):
+            return route.continue_()
         if req.url == url and req.method == "GET" and req.is_navigation_request():
             return route.fulfill(content_type="text/html; charset=utf-8", body=HTML, headers={
                 "Content-Security-Policy": "default-src 'none'; style-src 'unsafe-inline'; media-src blob:",

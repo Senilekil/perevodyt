@@ -16,7 +16,7 @@ from typing import Callable
 import profiles
 
 BASE = Path(__file__).resolve().parent
-DATA = Path(os.environ.get("PEREVOD_HOME") or BASE / "data").resolve()
+DATA = BASE / "data" if profiles.ISOLATED else Path(os.environ.get("PEREVOD_HOME") or BASE / "data").resolve()
 MODELS = DATA / "models"
 INPUT = DATA / "input"
 CACHE = DATA / "cache"
@@ -273,7 +273,7 @@ def recognize(video_id, audio, title, report, check):
 def unload(model):
     # Terminal request, never used for inference or for a remote model.
     import http.client
-    conn = http.client.HTTPConnection("127.0.0.1", 11434, timeout=8)
+    conn = http.client.HTTPConnection("127.0.0.1", profiles.OLLAMA_PORT, timeout=8)
     try:
         conn.request("POST", "/api/generate", json.dumps({"model": model, "keep_alive": 0}),
                      {"Content-Type": "application/json"})

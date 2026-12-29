@@ -52,7 +52,7 @@ class _InvalidTranslation(Exception):
 
 def _request(path, payload, check=None):
     # Direct connection, no environment proxy, HTTP redirects or external hosts.
-    conn = http.client.HTTPConnection("127.0.0.1", 11434, timeout=180 if check else 15)
+    conn = http.client.HTTPConnection("127.0.0.1", profiles.OLLAMA_PORT, timeout=180 if check else 15)
     try:
         conn.request("POST", path, json.dumps(payload, ensure_ascii=False).encode("utf-8"),
                      {"Content-Type": "application/json"})
@@ -103,7 +103,7 @@ def _request(path, payload, check=None):
     except TimeoutError as exc:
         raise RuntimeError("Ollama не ответила вовремя. Проверь загрузку модели и свободную память.") from exc
     except (OSError, http.client.HTTPException) as exc:
-        raise RuntimeError("Нет связи с Ollama на 127.0.0.1:11434. Запусти Ollama и повтори попытку.") from exc
+        raise RuntimeError(f"Нет связи с Ollama на 127.0.0.1:{profiles.OLLAMA_PORT}. Запусти Ollama и повтори попытку.") from exc
     finally:
         conn.close()
 

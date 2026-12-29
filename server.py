@@ -24,7 +24,7 @@ import pipeline
 import profiles
 from loadmeter import LoadMeter
 
-PORT = 17849
+PORT = profiles.SERVER_PORT
 ORIGIN = re.compile(r"chrome-extension://[a-p]{32}")
 AUDIO = re.compile(r"[0-9a-f]{32}")
 

@@ -25,7 +25,7 @@ Perevodyt создаёт русскую закадровую озвучку дл
 1. В папке проекта запустите `Install.cmd`. Установщик загрузит модели и при необходимости установит Python 3.12 x64, Deno и Ollama через WinGet.
 2. Запустите `Check.cmd` и прослушайте `data\check\check.m4a`. Так можно проверить озвучку без YouTube.
 3. В отдельном профиле Chrome откройте `chrome://extensions`. Включите **Режим разработчика**, нажмите **Загрузить распакованное расширение** и выберите папку `extension`.
-4. Запустите `Start.cmd`. Дождитесь запуска службы на `127.0.0.1:17849` и оставьте окно открытым.
+4. Запустите `Start.cmd`. Дождитесь запуска службы на `127.0.0.1:17849` и оставьте окно открытым. Если при первой установке порт `17849` занят, эта копия автоматически использует `17850` и отдельную Ollama на `11435`.
 5. Откройте или обновите страницу видео на YouTube. Поставьте ролик на паузу и нажмите **Перевести** в плеере.
 6. Когда появится **Готово**, нажмите ▶. При повторном просмотре выберите **Включить перевод**, чтобы использовать сохранённую дорожку.
 7. Для остановки службы запустите `Stop.cmd`. Сначала завершите или отмените активные задания.
@@ -59,7 +59,7 @@ You need Windows x64, Chrome 120 or later and about 25 GB of free disk space. An
 1. Run `Install.cmd` from the project folder. It downloads the models and uses WinGet to install Python 3.12 x64, Deno and Ollama if needed.
 2. Run `Check.cmd` and play `data\check\check.m4a` to test voice generation without YouTube.
 3. In a separate Chrome profile, open `chrome://extensions`. Turn on **Developer mode**, click **Load unpacked** and select the `extension` folder.
-4. Run `Start.cmd`. Wait for the service to start on `127.0.0.1:17849` and leave the window open.
+4. Run `Start.cmd`. Wait for the service to start on `127.0.0.1:17849` and leave the window open. If port `17849` is in use during a fresh install, this copy automatically uses `17850` and a separate Ollama server on `11435`.
 5. Open or reload a YouTube video, pause it and click **Перевести** (Translate) in the player.
 6. When you see **Готово** (Ready), press ▶. On your next visit, click **Включить перевод** (Enable voice-over) to reuse the cached track.
 7. Finish or cancel active jobs, then run `Stop.cmd` to stop the service.
@@ -93,7 +93,7 @@ Necesitas Windows x64, Chrome 120 o posterior y unos 25 GB de espacio libre. Se 
 1. Ejecuta `Install.cmd` desde la carpeta del proyecto. El instalador descarga los modelos y, si hace falta, instala Python 3.12 x64, Deno y Ollama mediante WinGet.
 2. Ejecuta `Check.cmd` y escucha `data\check\check.m4a` para comprobar la síntesis de voz sin usar YouTube.
 3. En un perfil de Chrome independiente, abre `chrome://extensions`. Activa el **Modo de desarrollador**, pulsa **Cargar descomprimida** y selecciona la carpeta `extension`.
-4. Ejecuta `Start.cmd`. Espera a que se inicie el servicio en `127.0.0.1:17849` y deja la ventana abierta.
+4. Ejecuta `Start.cmd`. Espera a que se inicie el servicio en `127.0.0.1:17849` y deja la ventana abierta. Si el puerto `17849` está ocupado durante una instalación nueva, esta copia usa automáticamente el `17850` y su propio servidor de Ollama en el `11435`.
 5. Abre o recarga un vídeo de YouTube, ponlo en pausa y pulsa **Перевести** (Traducir) en el reproductor.
 6. Cuando aparezca **Готово** (Listo), pulsa ▶. Si vuelves a abrir el vídeo, pulsa **Включить перевод** (Activar la traducción) para reutilizar la pista guardada.
 7. Espera a que terminen las tareas activas o cancélalas. Después, ejecuta `Stop.cmd` para detener el servicio.
@@ -127,7 +127,7 @@ Você precisa do Windows x64, do Chrome 120 ou mais recente e de cerca de 25 GB 
 1. Na pasta do projeto, execute `Install.cmd`. O instalador baixa os modelos e usa o WinGet para instalar o Python 3.12 x64, o Deno e o Ollama, se necessário.
 2. Execute `Check.cmd` e ouça `data\check\check.m4a` para testar a síntese de voz sem acessar o YouTube.
 3. Em um perfil separado do Chrome, abra `chrome://extensions`. Ative o **Modo do desenvolvedor**, clique em **Carregar sem compactação** e selecione a pasta `extension`.
-4. Execute `Start.cmd`. Aguarde o serviço iniciar em `127.0.0.1:17849` e mantenha a janela aberta.
+4. Execute `Start.cmd`. Aguarde o serviço iniciar em `127.0.0.1:17849` e mantenha a janela aberta. Se a porta `17849` estiver em uso na primeira instalação, esta cópia usará automaticamente a `17850` e um servidor Ollama separado na `11435`.
 5. Abra ou recarregue um vídeo do YouTube, pause a reprodução e clique em **Перевести** (Traduzir) no player.
 6. Quando aparecer **Готово** (Pronto), clique em ▶. Ao abrir o vídeo novamente, clique em **Включить перевод** (Ativar tradução) para reutilizar a faixa salva.
 7. Aguarde a conclusão das tarefas em andamento ou cancele-as. Depois, execute `Stop.cmd` para encerrar o serviço.
@@ -161,7 +161,7 @@ Chrome का यह एक्सटेंशन Windows पर चलने व
 1. प्रोजेक्ट फ़ोल्डर में `Install.cmd` चलाएँ। यह मॉडल डाउनलोड करता है और ज़रूरत पड़ने पर WinGet के ज़रिए Python 3.12 x64, Deno और Ollama इंस्टॉल करता है।
 2. `Check.cmd` चलाएँ और `data\check\check.m4a` सुनें। इससे YouTube खोले बिना आवाज़ की जाँच हो जाएगी।
 3. Chrome की एक अलग प्रोफ़ाइल में `chrome://extensions` खोलें। **Developer mode** (डेवलपर मोड) चालू करें। **Load unpacked** पर क्लिक करके `extension` फ़ोल्डर चुनें।
-4. `Start.cmd` चलाएँ। सेवा के `127.0.0.1:17849` पर शुरू होने का इंतज़ार करें और विंडो खुली रखें।
+4. `Start.cmd` चलाएँ। सेवा के `127.0.0.1:17849` पर शुरू होने का इंतज़ार करें और विंडो खुली रखें। पहली बार इंस्टॉल करते समय अगर पोर्ट `17849` व्यस्त है, तो यह कॉपी अपने आप पोर्ट `17850` और पोर्ट `11435` पर एक अलग Ollama सर्वर का इस्तेमाल करेगी।
 5. YouTube वीडियो खोलें या पेज रीफ़्रेश करें। वीडियो रोकें और प्लेयर में **Перевести** (अनुवाद करें) दबाएँ।
 6. **Готово** (तैयार है) दिखाई देने पर ▶ दबाएँ। दोबारा देखने के लिए **Включить перевод** (अनुवाद चालू करें) दबाएँ। इससे पहले से सहेजा गया वॉइसओवर चुना जाएगा।
 7. चल रहे काम पूरे होने दें या उन्हें रद्द करें। फिर सेवा बंद करने के लिए `Stop.cmd` चलाएँ।
@@ -195,7 +195,7 @@ Windows x64、Chrome 120 以降、約 25 GB の空きディスク容量が必要
 1. プロジェクトのフォルダーで `Install.cmd` を実行します。モデルのダウンロードに加え、必要に応じて WinGet で Python 3.12 x64、Deno、Ollama がインストールされます。
 2. `Check.cmd` を実行し、`data\check\check.m4a` を再生します。YouTube を開かずに合成音声を確認できます。
 3. Chrome の専用プロファイルで `chrome://extensions` を開きます。**デベロッパー モード**を有効にし、**パッケージ化されていない拡張機能を読み込む**をクリックして `extension` フォルダーを選択します。
-4. `Start.cmd` を実行し、`127.0.0.1:17849` でサービスが起動するまで待ちます。使用中はウィンドウを開いたままにしてください。
+4. `Start.cmd` を実行し、`127.0.0.1:17849` でサービスが起動するまで待ちます。使用中はウィンドウを開いたままにしてください。初回インストール時にポート `17849` が使用中の場合、このコピーは自動的に `17850` を使い、専用の Ollama サーバーを `11435` で起動します。
 5. YouTube の動画ページを開くか再読み込みし、動画を一時停止します。プレーヤー内の **Перевести**（翻訳する）をクリックします。
 6. **Готово**（準備完了）と表示されたら、▶ を押します。次回は **Включить перевод**（翻訳音声を有効にする）をクリックすると、保存済みの音声を利用できます。
 7. 処理中のジョブが完了するのを待つか、キャンセルしてから、`Stop.cmd` を実行してサービスを停止します。
@@ -229,7 +229,7 @@ Chrome 扩展程序连接到 Windows 本地服务，使用 Whisper large-v3 识�
 1. 在项目文件夹中运行 `Install.cmd`。安装程序会下载模型，并根据需要通过 WinGet 安装 Python 3.12 x64、Deno 和 Ollama。
 2. 运行 `Check.cmd`，然后播放 `data\check\check.m4a`。无需打开 YouTube 即可检查合成语音。
 3. 在 Chrome 中使用单独的浏览器配置文件，打开 `chrome://extensions`。启用**开发者模式**，点击**加载已解压的扩展程序**，选择 `extension` 文件夹。
-4. 运行 `Start.cmd`，等待本地服务在 `127.0.0.1:17849` 启动。使用期间请保持窗口打开。
+4. 运行 `Start.cmd`，等待本地服务在 `127.0.0.1:17849` 启动。使用期间请保持窗口打开。如果首次安装时端口 `17849` 已被占用，此副本会自动改用 `17850`，并在端口 `11435` 上启动独立的 Ollama 服务。
 5. 打开或刷新 YouTube 视频页面，暂停视频，然后点击播放器中的 **Перевести**（翻译）。
 6. 显示 **Готово**（已就绪）后，点击 ▶ 开始播放。下次打开同一视频时，点击 **Включить перевод**（启用翻译）即可使用缓存的配音。
 7. 等待当前任务完成或取消任务，然后运行 `Stop.cmd` 停止服务。

@@ -40,7 +40,7 @@ CONTROLS = [
 
 
 def running():
-    with closing(http.client.HTTPConnection("127.0.0.1", 11434, timeout=5)) as conn:
+    with closing(http.client.HTTPConnection("127.0.0.1", profiles.OLLAMA_PORT, timeout=5)) as conn:
         conn.request("GET", "/api/ps")
         response = conn.getresponse()
         if response.status != 200:

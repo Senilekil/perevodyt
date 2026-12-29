@@ -27,6 +27,8 @@ def main():
 
     def handle(route):
         req = route.request
+        if re.fullmatch(r"chrome-extension://[a-p]{32}/instance\.json", req.url):
+            return route.continue_()
         if req.url == url and req.method == "GET" and req.is_navigation_request():
             return route.fulfill(content_type="text/html; charset=utf-8", body=bp.HTML,
                                  headers={"Content-Security-Policy": "default-src 'none'; style-src 'unsafe-inline'; media-src blob:"})

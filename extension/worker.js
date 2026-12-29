@@ -1,10 +1,17 @@
 'use strict';
 
-const server = 'http://127.0.0.1:17849';
+// The packaged setting selects a fixed loopback pair. A bad file must never
+// send jobs to a different copy of the application.
+const endpoint = fetch(chrome.runtime.getURL('instance.json')).then(async response => {
+  if (!response.ok) return null;
+  const settings = await response.json();
+  if (!settings || Object.keys(settings).length !== 1 || typeof settings.isolated !== 'boolean') return null;
+  return settings.isolated ? 'http://127.0.0.1:17850' : 'http://127.0.0.1:17849';
+}).catch(() => null);
 const videoID = /^[A-Za-z0-9_-]{11}$/;
 const audioPath = /^\/v1\/audio\/[0-9a-f]{32}\.m4a$/;
 const tag = 'perevod:';
-const unavailable = `Нет связи с программой «${chrome.runtime.getManifest().name}». Запусти Start.cmd на этом компьютере.`;
+const unavailable = `Нет связи с программой «${chrome.runtime.getManifest().name}». Запусти Start.cmd из папки этого расширения.`;
 
 function watchID(sender) {
   if (sender?.id !== chrome.runtime.id || sender.frameId !== 0 ||
@@ -14,6 +21,8 @@ function watchID(sender) {
 }
 
 async function request(id, method) {
+  const server = await endpoint;
+  if (!server) return {state: 'offline', message: 'Проверь extension/instance.json и перезагрузи расширение.'};
   const response = await fetch(server + '/v1/jobs/' + id, {
     method, headers: {'X-Perevod': '1'}, cache: 'no-store', credentials: 'omit',
     redirect: 'error', signal: AbortSignal.timeout(15000)
@@ -83,7 +92,7 @@ chrome.runtime.onConnect.addListener(port => {
       // Токен может измениться между открытием вкладки и нажатием на кнопку.
       const {state, audio} = await request(id, 'GET');
       if (state !== 'ready' || typeof audio !== 'string' || !audioPath.test(audio)) throw Error('audio path');
-      const response = await fetch(server + audio, {
+      const response = await fetch((await endpoint) + audio, {
         headers: {'X-Perevod': '1'}, credentials: 'omit', redirect: 'error', cache: 'no-store',
         signal: AbortSignal.any([abort.signal, AbortSignal.timeout(120000)])
       });

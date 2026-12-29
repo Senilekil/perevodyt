@@ -13,8 +13,15 @@ import time
 import traceback
 
 import pipeline
+import profiles
 
-os.environ["OLLAMA_HOST"] = "127.0.0.1:11434"
+os.environ["OLLAMA_HOST"] = f"127.0.0.1:{profiles.OLLAMA_PORT}"
+if profiles.ISOLATED:
+    os.environ["PEREVOD_MODEL"] = os.environ.get("PEREVOD_ISOLATED_MODEL", "").strip() or "qwen3:8b"
+    os.environ["OLLAMA_MODELS"] = str(pipeline.DATA / "ollama")
+    os.environ["HF_HOME"] = str(pipeline.DATA / "huggingface")
+    os.environ["HF_HUB_CACHE"] = str(pipeline.DATA / "huggingface" / "hub")
+    os.environ["HF_XET_CACHE"] = str(pipeline.DATA / "huggingface" / "xet")
 os.environ["OLLAMA_NO_CLOUD"] = "1"
 os.environ["HF_HUB_DISABLE_TELEMETRY"] = "1"
 ASR_REVISION = "edaa852ec7e145841d8ffdb056a99866b5f0a478"
@@ -73,7 +80,7 @@ def ollama_path():
 
 
 def online():
-    c = http.client.HTTPConnection("127.0.0.1", 11434, timeout=1.5)
+    c = http.client.HTTPConnection("127.0.0.1", profiles.OLLAMA_PORT, timeout=1.5)
     try:
         c.request("GET", "/api/version")
         response = c.getresponse()
@@ -86,6 +93,8 @@ def online():
 
 def start_ollama():
     if online():
+        if profiles.ISOLATED:
+            raise RuntimeError("Порт 11435 занят. Перед проверкой остановите службу этой копии через Stop.cmd.")
         return None
     cli = ollama_path()
     if not cli:
@@ -93,13 +102,24 @@ def start_ollama():
     print("Запускаю локальную Ollama…")
     child = subprocess.Popen([cli, "serve"], stdout=subprocess.DEVNULL,
                              stderr=subprocess.DEVNULL)
-    for _ in range(45):
-        if online():
-            return child
-        time.sleep(1)
-    if child.poll() is None:
-        child.terminate()
+    try:
+        for _ in range(45):
+            if child.poll() is not None:
+                break
+            if online() and child.poll() is None:
+                return child
+            time.sleep(1)
+    except BaseException:
+        stop_ollama(child)
+        raise
+    stop_ollama(child)
     raise RuntimeError("Не удалось запустить Ollama. Запусти её из меню «Пуск» и попробуй снова.")
+
+
+def stop_ollama(child):
+    if child is not None and child.poll() is None:
+        child.terminate()
+        child.wait(timeout=10)
 
 
 def install():
@@ -133,13 +153,15 @@ def install():
     print("[5/5] Загружаю локальную Qwen3 8B · около 5,2 ГБ")
     child = start_ollama()
     try:
+        # Always validate the model we actually installed.
+        os.environ["PEREVOD_MODEL"] = "qwen3:8b"
         run(cli, "pull", "qwen3:8b")
         import local_translate
         print("Модель готова", local_translate.preflight())
     finally:
-        if child and child.poll() is None:
-            child.terminate()
+        stop_ollama(child)
     print("Установка завершена. Первую проверку можно запустить через Check.cmd.")
+    print(f"Адрес службы для этой копии — 127.0.0.1:{profiles.SERVER_PORT}")
 
 
 def stop_service(marker):
@@ -201,6 +223,8 @@ def main(action):
         return
     if action not in ("start", "check"):
         raise RuntimeError("Неизвестная команда")
+    if action == "start" and profiles.port_busy(profiles.SERVER_PORT):
+        raise RuntimeError(f"Порт {profiles.SERVER_PORT} занят. Проверьте уже запущенные службы.")
     child = start_ollama()
     try:
         if action == "check":
@@ -212,15 +236,14 @@ def main(action):
             print("Звуковые дорожки и замеры нагрузки —", pipeline.CACHE)
             serve(marker)
     finally:
-        if child and child.poll() is None:
-            child.terminate()
+        stop_ollama(child)
 
 
 if __name__ == "__main__":
     try:
         main(sys.argv[1] if len(sys.argv) > 1 else "start")
     except KeyboardInterrupt:
-        pass
+        sys.exit(130)
     except RuntimeError as exc:
         print("Не удалось завершить операцию.", exc)
         sys.exit(1)

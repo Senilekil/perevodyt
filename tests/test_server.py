@@ -112,7 +112,7 @@ class ServerTests(unittest.TestCase):
             self.calls.append(vid)
             return [sys.executable, "-u", "-c", JOB, str(self.base / vid), vid]
         self.manager = server.Jobs(self.base, command)
-        client = TestClient(server.make_app(self.manager), base_url="http://127.0.0.1:17849")
+        client = TestClient(server.make_app(self.manager), base_url=f"http://127.0.0.1:{server.PORT}")
         self.c = client.__enter__()
         self.addCleanup(client.__exit__, None, None, None)
 
@@ -128,7 +128,7 @@ class ServerTests(unittest.TestCase):
     def test_api_security(self):
         self.assertEqual(self.c.post(ROOT+VIDEO).status_code, 403)
         self.assertEqual(self.c.post(ROOT+VIDEO, headers={**HEADER, "Origin":"https://www.youtube.com"}).status_code, 403)
-        self.assertEqual(self.c.get(ROOT+VIDEO, headers={**HEADER, "host":"other:17849"}).status_code, 403)
+        self.assertEqual(self.c.get(ROOT+VIDEO, headers={**HEADER, "host":f"other:{server.PORT}"}).status_code, 403)
         self.assertEqual(self.c.get(ROOT+"not-an-id", headers=HEADER).status_code, 400)
         self.assertEqual(self.c.get("/v1/audio/not-a-token.m4a", headers=HEADER).status_code, 404)
         self.assertEqual(self.c.get(ROOT+VIDEO, headers=HEADER).json()["state"], "idle")

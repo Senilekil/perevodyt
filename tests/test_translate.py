@@ -49,7 +49,7 @@ class TranslatorTest(unittest.TestCase):
         self.assertEqual(result, [dict(CUES[0], text="Не продавай форварда."),
                                   dict(CUES[1], text="Он забил дважды!")])
         self.assertEqual(CUES[0]["text"], "Don't sell the striker.")
-        self.assertTrue(all(call.args == ("127.0.0.1", 11434) for call in connection.call_args_list))
+        self.assertTrue(all(call.args == ("127.0.0.1", tr.profiles.OLLAMA_PORT) for call in connection.call_args_list))
         self.assertEqual(show.request.call_args.args[1], "/api/show")
         self.assertEqual(chat.request.call_args.args[1], "/api/chat")
         body = json.loads(chat.request.call_args.args[2])
